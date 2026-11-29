@@ -1,0 +1,2562 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="sticker">
+<title>阿拉伯勇士試煉 — 《奇幻旋律》打怪 RPG</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Sticker style base adapted to warm colored-pencil Arabian storybook palette */
+  --background: #fdf6e9;               /* warm sketchbook parchment */
+  --surface-container-low: #fffdf8;    /* bright warm cardstock */
+  --surface-container: #f6ead5;        /* toasted cream well */
+  --surface-container-high: #ebd9bd;   /* warm sand track */
+
+  /* Ink */
+  --on-surface: #2d1f16;               /* deep walnut crayon ink */
+  --on-surface-variant: #5e493a;       /* warm sepia caption ink */
+
+  /* Rules */
+  --outline: #8f725a;                  /* colored-pencil brown border */
+  --outline-variant: #dfccb2;          /* soft sand rule */
+
+  /* Accents (all verified >= 4.5:1 against light surfaces / white text) */
+  --primary: #c04324;                  /* terracotta coral crayon */
+  --on-primary: #ffffff;
+  --primary-container: #fde1d5;        /* soft peach wash */
+  --on-primary-container: #7a230e;
+  --secondary: #6c4399;                /* magic violet crayon */
+  --on-secondary: #ffffff;
+  --secondary-container: #efe5fa;
+  --on-secondary-container: #45256b;
+  --tertiary: #12746d;                 /* oasis teal crayon */
+  --on-tertiary: #ffffff;
+  --tertiary-container: #d8f1ee;
+  --on-tertiary-container: #0c4d48;
+  --error: #b82828;
+  --on-error: #ffffff;
+  --error-container: #fde2e2;
+  --on-error-container: #7a1616;
+
+  /* Semantic & storybook tokens */
+  --positive: #1f7a3e;
+  --positive-container: #dcf4e4;
+  --on-positive-container: #114d25;
+  --warning: #9a5b00;
+  --gold: #9a5b00;
+  --gold-fill: #f6b93b;
+  --gold-container: #fef0c7;
+  --on-gold-container: #663c00;
+
+  /* Wooden shop tokens */
+  --wood-dark: #5c3820;
+  --wood-mid: #85522f;
+  --wood-light: #b97d4b;
+  --wood-plank: #f4dfc0;
+  --wood-card: #fffaf0;
+  --wood-border: #a87143;
+
+  /* Data series */
+  --data-1: #c04324;
+  --data-2: #6c4399;
+  --data-3: #12746d;
+  --data-4: #9a5b00;
+  --data-context: #cbb9a1;
+
+  /* Fonts */
+  --font-headline: 'Noto Sans TC', 'DM Sans', sans-serif;
+  --font-body: 'Noto Sans TC', 'DM Sans', sans-serif;
+  --font-label: 'Noto Sans TC', 'DM Sans', sans-serif;
+
+  /* Shape */
+  --rounded: 1.25rem;
+  --rounded-lg: 2rem;
+  --rounded-full: 9999px;
+
+  /* Sticker tinted colorful shadows */
+  --shadow-coral: 0 6px 20px rgb(192 67 36 / 0.18);
+  --shadow-coral-deep: 0 10px 28px rgb(192 67 36 / 0.28);
+  --shadow-violet: 0 6px 20px rgb(108 67 153 / 0.18);
+  --shadow-teal: 0 6px 20px rgb(18 116 109 / 0.18);
+  --shadow-gold: 0 6px 20px rgb(180 115 14 / 0.20);
+  --shadow-wood: 0 10px 28px rgb(92 56 32 / 0.22);
+
+  --pop-scale: scale(1.03);
+  --lift: translateY(-4px);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Focus ring */
+  --focus: var(--primary);
+
+  /* Type scale (Focused Tool) */
+  --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+  --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+  --body-size: clamp(0.95rem, 0.92rem + 0.18vw, 1.05rem);
+  --label-size: 0.78rem;
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.25rem;
+  --space-2xl: 3.5rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+/* Subtle colored-pencil paper dot texture via CSS radial-gradient using token */
+body {
+  background-image:
+    radial-gradient(var(--outline-variant) 1px, transparent 1px),
+    radial-gradient(var(--surface-container) 1.5px, transparent 1.5px);
+  background-size: 28px 28px, 44px 44px;
+  background-position: 0 0, 14px 14px;
+}
+
+.page-grid {
+  display: grid;
+  gap: var(--space-md);
+  padding: var(--space-lg) var(--space-md) var(--space-2xl);
+  max-width: 1080px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Header */
+.hero-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  box-shadow: var(--shadow-coral);
+  border: 2px dashed var(--outline-variant);
+}
+
+.title-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.kicker-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  align-self: flex-start;
+  background: var(--gold-container);
+  color: var(--on-gold-container);
+  font-size: var(--label-size);
+  font-weight: 700;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+}
+
+.display-title {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-weight: 900;
+  font-size: var(--display-size);
+  line-height: 1.15;
+  color: var(--on-surface);
+}
+.display-title em {
+  font-style: normal;
+  color: var(--primary);
+}
+.subtitle {
+  margin: 0;
+  font-size: var(--body-size);
+  color: var(--on-surface-variant);
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* Buttons & Pills */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--rounded-full);
+  border: 2px solid transparent;
+  font-weight: 700;
+  font-size: var(--body-size);
+  cursor: pointer;
+  transition: transform var(--dur-short) var(--ease-bounce),
+              box-shadow var(--dur-short) var(--ease-out),
+              background-color var(--dur-micro) ease;
+}
+.btn:hover:not(:disabled) { transform: var(--pop-scale); }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn:disabled { opacity: 0.52; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: var(--shadow-coral);
+}
+.btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-coral-deep); }
+
+.btn-secondary {
+  background: var(--secondary);
+  color: var(--on-secondary);
+  box-shadow: var(--shadow-violet);
+}
+
+.btn-teal {
+  background: var(--tertiary);
+  color: var(--on-tertiary);
+  box-shadow: var(--shadow-teal);
+}
+
+.btn-soft {
+  background: var(--surface-container);
+  color: var(--on-surface);
+  border-color: var(--outline-variant);
+}
+.btn-soft:hover:not(:disabled) {
+  background: var(--surface-container-high);
+}
+
+.btn-danger-arm {
+  background: var(--error);
+  color: var(--on-error);
+}
+
+/* Stage Map Bar */
+.stage-map {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+  box-shadow: var(--shadow-teal);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  overflow-x: auto;
+}
+
+.stage-step {
+  flex: 1;
+  min-width: 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  position: relative;
+  text-align: center;
+}
+.stage-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  font-size: var(--label-size);
+  font-weight: 700;
+  background: var(--surface-container);
+  color: var(--on-surface-variant);
+  border: 2px solid var(--outline-variant);
+  width: 100%;
+}
+.stage-step.is-active .stage-badge {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-coral);
+}
+.stage-step.is-cleared .stage-badge {
+  background: var(--positive-container);
+  color: var(--on-positive-container);
+  border-color: var(--positive);
+}
+.stage-step-name {
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface-variant);
+}
+.stage-step.is-active .stage-step-name { color: var(--primary); }
+.stage-step.is-cleared .stage-step-name { color: var(--positive); }
+
+/* Player Status HUD */
+.hud-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.hud-card {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  box-shadow: var(--shadow-coral);
+}
+.hud-card:nth-child(2) { box-shadow: var(--shadow-gold); }
+.hud-card:nth-child(3) { box-shadow: var(--shadow-violet); }
+.hud-card:nth-child(4) { box-shadow: var(--shadow-teal); }
+
+.hud-label {
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface-variant);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.hud-value {
+  font-size: var(--headline-size);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.hud-value.is-hp { color: var(--positive); }
+.hud-value.is-hp.is-mid { color: var(--warning); }
+.hud-value.is-hp.is-low { color: var(--error); }
+.hud-value.is-gold { color: var(--gold); }
+.hud-value.is-atk { color: var(--secondary); }
+.hud-value.is-revive { color: var(--tertiary); }
+
+.hp-track {
+  width: 100%;
+  height: 14px;
+  background: var(--surface-container-high);
+  border-radius: var(--rounded-full);
+  overflow: hidden;
+  border: 2px solid var(--outline-variant);
+}
+.hp-fill {
+  height: 100%;
+  border-radius: var(--rounded-full);
+  background: var(--positive);
+  transition: width var(--dur-long) var(--ease-out), background-color var(--dur-short) ease;
+}
+.hp-fill.is-mid { background: var(--gold-fill); }
+.hp-fill.is-low { background: var(--error); }
+.hp-fill.is-monster { background: var(--primary); }
+
+/* Main Game Panels */
+.panel {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-coral);
+}
+.panel.is-hidden { display: none; }
+
+/* Battle Arena */
+.arena-stage {
+  position: relative;
+  border-radius: var(--rounded);
+  background: var(--surface-container);
+  border: 2px dashed var(--outline);
+  padding: var(--space-lg) var(--space-md);
+  margin-bottom: var(--space-lg);
+  overflow: hidden;
+}
+
+.arena-backdrop-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.combatants-row {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: var(--space-md);
+}
+
+.fighter-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  position: relative;
+}
+
+.fighter-card {
+  width: 100%;
+  max-width: 240px;
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  box-shadow: var(--shadow-teal);
+  border: 2px solid var(--outline-variant);
+}
+.fighter-card.is-monster { box-shadow: var(--shadow-coral); }
+
+.fighter-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-xs);
+}
+.fighter-name {
+  font-weight: 900;
+  font-size: var(--subhead-size);
+  color: var(--on-surface);
+}
+.fighter-tag {
+  font-size: var(--label-size);
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--rounded-full);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.fighter-tag.is-hero {
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+}
+
+.hp-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface-variant);
+  margin-top: var(--space-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.sprite-wrap {
+  width: 170px;
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: transform var(--dur-short) var(--ease-bounce);
+}
+.sprite-wrap svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.vs-pill {
+  align-self: center;
+  background: var(--gold-container);
+  color: var(--on-gold-container);
+  border: 2px solid var(--gold);
+  border-radius: var(--rounded-full);
+  padding: var(--space-xs) var(--space-md);
+  font-weight: 900;
+  font-size: var(--subhead-size);
+  box-shadow: var(--shadow-gold);
+}
+
+/* Combat Animations (GPU-safe transform & opacity only) */
+@keyframes heroAttack {
+  0% { transform: translateX(0) scale(1); }
+  40% { transform: translateX(36px) scale(1.08) rotate(3deg); }
+  100% { transform: translateX(0) scale(1); }
+}
+@keyframes monsterAttack {
+  0% { transform: translateX(0) scale(1); }
+  40% { transform: translateX(-36px) scale(1.08) rotate(-3deg); }
+  100% { transform: translateX(0) scale(1); }
+}
+@keyframes hurtShake {
+  0%, 100% { transform: translateX(0); opacity: 1; }
+  20% { transform: translateX(-10px) rotate(-4deg); opacity: 0.72; }
+  45% { transform: translateX(10px) rotate(4deg); opacity: 0.85; }
+  70% { transform: translateX(-6px); opacity: 0.75; }
+}
+@keyframes floatDamage {
+  0% { transform: translateY(10px) scale(0.8); opacity: 0; }
+  25% { transform: translateY(-10px) scale(1.12); opacity: 1; }
+  100% { transform: translateY(-42px) scale(1); opacity: 0; }
+}
+@keyframes spellFly {
+  0% { transform: translate(-70px, 10px) scale(0.5); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translate(70px, -12px) scale(1.25); opacity: 0; }
+}
+
+.anim-hero-atk { animation: heroAttack 450ms var(--ease-bounce); }
+.anim-monster-atk { animation: monsterAttack 450ms var(--ease-bounce); }
+.anim-hurt { animation: hurtShake 450ms var(--ease-out); }
+
+.float-dmg {
+  position: absolute;
+  top: 8px;
+  font-weight: 900;
+  font-size: var(--headline-size);
+  padding: 2px 12px;
+  border-radius: var(--rounded-full);
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0;
+  white-space: nowrap;
+}
+.float-dmg.is-hit {
+  background: var(--primary);
+  color: var(--on-primary);
+  animation: floatDamage 900ms var(--ease-out) forwards;
+}
+.float-dmg.is-heal {
+  background: var(--positive);
+  color: var(--on-primary);
+  animation: floatDamage 950ms var(--ease-out) forwards;
+}
+.float-dmg.is-hurt {
+  background: var(--error);
+  color: var(--on-error);
+  animation: floatDamage 900ms var(--ease-out) forwards;
+}
+
+.magic-bolt {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  z-index: 9;
+  pointer-events: none;
+  opacity: 0;
+  font-size: 2rem;
+}
+.magic-bolt.is-casting {
+  animation: spellFly 480ms var(--ease-out) forwards;
+}
+
+/* Quiz Section */
+.quiz-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.quiz-pill {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  font-size: var(--label-size);
+  font-weight: 700;
+}
+.streak-pill {
+  background: var(--gold-container);
+  color: var(--on-gold-container);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  font-size: var(--label-size);
+  font-weight: 700;
+}
+
+.question-text {
+  margin: 0 0 var(--space-lg);
+  font-size: var(--headline-size);
+  font-weight: 900;
+  line-height: 1.45;
+  color: var(--on-surface);
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.option-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+  min-height: 58px;
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--rounded);
+  border: 2px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-size: var(--body-size);
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-violet);
+  transition: transform var(--dur-short) var(--ease-bounce),
+              background-color var(--dur-micro) ease,
+              box-shadow var(--dur-short) var(--ease-out);
+}
+.option-btn:hover:not(:disabled) {
+  transform: var(--lift);
+  background: var(--secondary-container);
+  box-shadow: var(--shadow-coral);
+}
+.option-btn:disabled { cursor: default; }
+
+.option-letter {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--rounded-full);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  border: 2px solid var(--outline-variant);
+}
+
+.option-btn.is-correct {
+  background: var(--positive-container);
+  color: var(--on-positive-container);
+  border-color: var(--positive);
+  box-shadow: var(--shadow-teal);
+}
+.option-btn.is-correct .option-letter {
+  background: var(--positive);
+  color: var(--on-primary);
+  border-color: var(--positive);
+}
+.option-btn.is-wrong {
+  background: var(--error-container);
+  color: var(--on-error-container);
+  border-color: var(--error);
+}
+.option-btn.is-wrong .option-letter {
+  background: var(--error);
+  color: var(--on-error);
+  border-color: var(--error);
+}
+
+/* Feedback Banner */
+.feedback-box {
+  margin-top: var(--space-lg);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--rounded);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  border: 2px solid transparent;
+}
+.feedback-box.is-hidden { display: none; }
+.feedback-box.is-win {
+  background: var(--positive-container);
+  color: var(--on-positive-container);
+  border-color: var(--positive);
+}
+.feedback-box.is-lose {
+  background: var(--error-container);
+  color: var(--on-error-container);
+  border-color: var(--error);
+}
+.feedback-box.is-revive {
+  background: var(--gold-container);
+  color: var(--on-gold-container);
+  border-color: var(--gold);
+}
+.feedback-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  max-width: 65ch;
+}
+.feedback-title {
+  margin: 0;
+  font-weight: 900;
+  font-size: var(--subhead-size);
+}
+.feedback-detail {
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Wooden Adventurer Shop */
+.wooden-shop {
+  background: var(--wood-plank);
+  border: 4px solid var(--wood-dark);
+  border-radius: var(--rounded-lg);
+  padding: 0 0 var(--space-lg);
+  box-shadow: var(--shadow-wood);
+  overflow: hidden;
+}
+
+.shop-awning {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--primary) 0px,
+    var(--primary) 34px,
+    var(--surface-container-low) 34px,
+    var(--surface-container-low) 68px
+  );
+  height: 28px;
+  border-bottom: 4px solid var(--wood-dark);
+}
+
+.shop-banner {
+  background: var(--wood-mid);
+  color: var(--on-primary);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  border-bottom: 4px solid var(--wood-dark);
+}
+
+.shop-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+.shop-sign {
+  background: var(--wood-card);
+  color: var(--on-surface);
+  border: 3px solid var(--wood-dark);
+  border-radius: var(--rounded);
+  padding: var(--space-xs) var(--space-lg);
+  font-weight: 900;
+  font-size: var(--headline-size);
+  box-shadow: var(--shadow-gold);
+}
+.shop-sub {
+  margin: var(--space-xs) 0 0;
+  color: var(--gold-container);
+  font-weight: 700;
+}
+
+.shop-wallet {
+  background: var(--gold-container);
+  color: var(--on-gold-container);
+  border: 3px solid var(--wood-dark);
+  border-radius: var(--rounded-full);
+  padding: var(--space-xs) var(--space-lg);
+  font-weight: 900;
+  font-size: var(--subhead-size);
+  font-variant-numeric: tabular-nums;
+}
+
+.shop-body {
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.shop-shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-lg);
+  padding-bottom: var(--space-md);
+  border-bottom: 8px solid var(--wood-light);
+}
+
+.shop-item-card {
+  background: var(--wood-card);
+  border: 3px solid var(--wood-border);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-sm);
+  box-shadow: var(--shadow-wood);
+  transition: transform var(--dur-short) var(--ease-bounce);
+}
+.shop-item-card:hover { transform: var(--lift); }
+
+.item-art {
+  width: 84px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.item-name {
+  margin: 0;
+  font-weight: 900;
+  font-size: var(--subhead-size);
+  color: var(--on-surface);
+}
+.item-desc {
+  margin: 0;
+  font-size: var(--body-size);
+  color: var(--on-surface-variant);
+  flex: 1;
+}
+.item-price-tag {
+  background: var(--gold-container);
+  color: var(--on-gold-container);
+  border: 2px solid var(--gold);
+  border-radius: var(--rounded-full);
+  padding: 2px 14px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.shop-toast {
+  background: var(--surface-container-low);
+  border: 2px solid var(--wood-border);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  font-weight: 700;
+  color: var(--on-surface);
+  text-align: center;
+}
+
+.next-stage-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  background: var(--wood-card);
+  border: 3px solid var(--wood-border);
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+}
+.next-stage-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.next-stage-label {
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--primary);
+}
+.next-stage-title {
+  font-weight: 900;
+  font-size: var(--subhead-size);
+}
+
+/* Result / Summary Screen */
+.result-panel {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+}
+.result-panel.is-hidden { display: none; }
+
+.rank-badge {
+  background: var(--gold-container);
+  color: var(--on-gold-container);
+  border: 3px solid var(--gold);
+  border-radius: var(--rounded-full);
+  padding: var(--space-xs) var(--space-xl);
+  font-weight: 900;
+  font-size: var(--headline-size);
+  box-shadow: var(--shadow-gold);
+}
+
+.stats-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.stat-tile {
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  border: 2px solid var(--outline-variant);
+}
+.stat-tile-label {
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface-variant);
+}
+.stat-tile-val {
+  font-size: var(--headline-size);
+  font-weight: 900;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.wrong-review-box {
+  width: 100%;
+  text-align: left;
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+  border: 2px dashed var(--outline);
+}
+.wrong-review-title {
+  margin: 0 0 var(--space-md);
+  font-size: var(--subhead-size);
+  font-weight: 900;
+}
+.wrong-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.wrong-item {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  border-left: 5px solid var(--primary);
+}
+.wrong-q { font-weight: 700; margin-bottom: var(--space-xs); }
+.wrong-a { color: var(--positive); font-weight: 700; }
+
+/* Question Progress Atlas (40 Questions Tracker) */
+.atlas-card {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+  box-shadow: var(--shadow-violet);
+}
+.atlas-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  cursor: pointer;
+  font-weight: 900;
+  list-style: none;
+}
+.atlas-dots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
+  gap: var(--space-xs);
+  margin-top: var(--space-md);
+}
+.q-dot {
+  height: 32px;
+  border-radius: var(--rounded-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--label-size);
+  font-weight: 700;
+  background: var(--surface-container);
+  color: var(--on-surface-variant);
+  border: 1px solid var(--outline-variant);
+}
+.q-dot.is-ok {
+  background: var(--positive-container);
+  color: var(--on-positive-container);
+  border-color: var(--positive);
+}
+.q-dot.is-miss {
+  background: var(--error-container);
+  color: var(--on-error-container);
+  border-color: var(--error);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .page-grid { padding: var(--space-sm); gap: var(--space-sm); }
+  .combatants-row {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: var(--space-sm);
+  }
+  .vs-pill { display: none; }
+  .sprite-wrap { width: 136px; height: 136px; }
+  .hero-header { padding: var(--space-md); }
+  .panel { padding: var(--space-md); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="page-grid">
+  <!-- Header -->
+  <header class="hero-header">
+    <div class="title-block">
+      <span class="kicker-pill">✨ 國小四年級國語第十課《奇幻旋律》互動練習</span>
+      <h1 class="display-title">阿拉伯<em>勇士</em>試煉</h1>
+      <p class="subtitle">化身小小魔法師，答對題目發動星光魔法，打倒五大怪物贏得榮耀！</p>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn btn-soft" id="btn-sound" onclick="toggleSound()">🔊 音效：開啟</button>
+      <button type="button" class="btn btn-soft" id="btn-reset" onclick="handleResetClick(this)">🔄 重新冒險</button>
+    </div>
+  </header>
+
+  <!-- 5-Stage Map -->
+  <nav class="stage-map" aria-label="冒險關卡進度">
+    <div class="stage-step is-active" id="map-step-0">
+      <span class="stage-badge">第 1 關</span>
+      <span class="stage-step-name">沙漠野狼</span>
+    </div>
+    <div class="stage-step" id="map-step-1">
+      <span class="stage-badge">第 2 關</span>
+      <span class="stage-step-name">沙丘毒蠍</span>
+    </div>
+    <div class="stage-step" id="map-step-2">
+      <span class="stage-badge">第 3 關</span>
+      <span class="stage-step-name">洞窟惡鬼</span>
+    </div>
+    <div class="stage-step" id="map-step-3">
+      <span class="stage-badge">第 4 關</span>
+      <span class="stage-step-name">熾焰巨龍</span>
+    </div>
+    <div class="stage-step" id="map-step-4">
+      <span class="stage-badge">第 5 關</span>
+      <span class="stage-step-name">最終魔王</span>
+    </div>
+  </nav>
+
+  <!-- Player Status HUD -->
+  <section class="hud-grid" aria-label="冒險者狀態欄">
+    <div class="hud-card">
+      <div class="hud-label"><span>❤️ 魔法師體力</span><span id="hud-hp-pct">100%</span></div>
+      <div class="hud-value is-hp" id="hud-hp-text">100 / 100 HP</div>
+      <div class="hp-track"><div class="hp-fill" id="hud-hp-bar" style="width: 100%;"></div></div>
+    </div>
+    <div class="hud-card">
+      <div class="hud-label"><span>🪙 冒險金幣</span><span>打怪與過關獲得</span></div>
+      <div class="hud-value is-gold" id="hud-coins">0 枚</div>
+    </div>
+    <div class="hud-card">
+      <div class="hud-label"><span>🪄 魔法攻擊力</span><span>水晶可提升威力</span></div>
+      <div class="hud-value is-atk" id="hud-atk">10 點</div>
+    </div>
+    <div class="hud-card">
+      <div class="hud-label"><span>🧿 背包復活符</span><span>倒下時自動守護</span></div>
+      <div class="hud-value is-revive" id="hud-revives">0 張</div>
+    </div>
+  </section>
+
+  <!-- BATTLE PANEL -->
+  <main class="panel" id="panel-battle">
+    <!-- Arena -->
+    <div class="arena-stage">
+      <!-- Hand-drawn colored-pencil Arabian desert & night sky backdrop -->
+      <svg class="arena-backdrop-svg" viewBox="0 0 900 280" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f7e6c4"/>
+            <stop offset="100%" stop-color="#fdf4e2"/>
+          </linearGradient>
+        </defs>
+        <rect width="900" height="280" fill="url(#skyGrad)"/>
+        <!-- Sun & crescent doodle -->
+        <circle cx="790" cy="54" r="28" fill="#f6b93b" opacity="0.55"/>
+        <circle cx="790" cy="54" r="22" fill="none" stroke="#c04324" stroke-width="2" stroke-dasharray="6 4" opacity="0.55"/>
+        <path d="M120 42 A22 22 0 1 0 144 68 A16 16 0 1 1 120 42 Z" fill="#6c4399" opacity="0.28"/>
+        <!-- Soft clouds -->
+        <path d="M210 62 Q225 45 245 55 Q265 40 285 56 Q300 54 305 66 L205 66 Z" fill="#fffdf8" stroke="#dfccb2" stroke-width="2"/>
+        <path d="M540 48 Q555 34 575 44 Q595 32 612 46 L535 48 Z" fill="#fffdf8" stroke="#dfccb2" stroke-width="2"/>
+        <!-- Pyramids / Arabian domes silhouette -->
+        <path d="M355 215 L405 140 L455 215 Z" fill="#ebd9bd" stroke="#8f725a" stroke-width="2" stroke-dasharray="5 3"/>
+        <path d="M430 215 Q460 155 490 215 Z" fill="#f3dfc1" stroke="#8f725a" stroke-width="2"/>
+        <!-- Rolling dunes -->
+        <path d="M0 210 Q180 175 360 208 T720 202 T900 212 L900 280 L0 280 Z" fill="#f0d7b1" stroke="#c89d6c" stroke-width="2.5"/>
+        <path d="M0 240 Q230 215 470 242 T900 236 L900 280 L0 280 Z" fill="#e6c391" stroke="#b3834f" stroke-width="2"/>
+      </svg>
+
+      <div class="combatants-row">
+        <!-- Hero Side -->
+        <div class="fighter-box">
+          <div class="float-dmg" id="hero-float-dmg"></div>
+          <div class="sprite-wrap" id="hero-sprite">
+            <!-- Cute Little Wizard SVG (Colored-Pencil Style) -->
+            <svg viewBox="0 0 180 180" aria-label="小小魔法師立繪">
+              <!-- Ground shadow -->
+              <ellipse cx="88" cy="166" rx="46" ry="9" fill="#c89d6c" opacity="0.45"/>
+              <!-- Cape -->
+              <path d="M54 96 Q38 140 42 156 Q88 164 130 154 Q134 136 116 96 Z" fill="#6c4399" stroke="#2d1f16" stroke-width="3.2" stroke-linejoin="round"/>
+              <path d="M62 104 Q56 135 58 152" stroke="#9b6fd1" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <!-- Robe -->
+              <path d="M64 96 L56 152 Q88 158 118 152 L108 96 Z" fill="#12746d" stroke="#2d1f16" stroke-width="3.2" stroke-linejoin="round"/>
+              <!-- Golden sash -->
+              <path d="M62 115 Q88 122 110 115 L112 124 Q88 131 60 124 Z" fill="#f6b93b" stroke="#2d1f16" stroke-width="2.5"/>
+              <!-- Head -->
+              <circle cx="88" cy="76" r="28" fill="#ffe2c6" stroke="#2d1f16" stroke-width="3.2"/>
+              <!-- Rosy cheeks -->
+              <ellipse cx="70" cy="82" rx="6" ry="3.5" fill="#f28b79" opacity="0.75"/>
+              <ellipse cx="106" cy="82" rx="6" ry="3.5" fill="#f28b79" opacity="0.75"/>
+              <!-- Happy determined eyes -->
+              <circle cx="77" cy="74" r="4.2" fill="#2d1f16"/>
+              <circle cx="75.5" cy="72.5" r="1.5" fill="#fffdf8"/>
+              <circle cx="99" cy="74" r="4.2" fill="#2d1f16"/>
+              <circle cx="97.5" cy="72.5" r="1.5" fill="#fffdf8"/>
+              <!-- Smile -->
+              <path d="M82 85 Q88 91 94 85" fill="none" stroke="#2d1f16" stroke-width="2.8" stroke-linecap="round"/>
+              <!-- Wizard Hat with Arabian feather -->
+              <path d="M44 62 Q88 70 134 58 Q112 52 104 20 Q92 4 74 28 Q66 48 44 62 Z" fill="#c04324" stroke="#2d1f16" stroke-width="3.2" stroke-linejoin="round"/>
+              <path d="M56 58 Q88 64 122 55" fill="none" stroke="#f6b93b" stroke-width="5" stroke-linecap="round"/>
+              <!-- Star gem on hat -->
+              <polygon points="88,36 91,43 98,43 92,48 94,55 88,51 82,55 84,48 78,43 85,43" fill="#f6b93b" stroke="#2d1f16" stroke-width="2"/>
+              <!-- Magic Wand -->
+              <line x1="118" y1="126" x2="152" y2="74" stroke="#85522f" stroke-width="5.5" stroke-linecap="round"/>
+              <polygon points="154,60 158,69 168,69 160,75 163,84 154,79 145,84 148,75 140,69 150,69" fill="#f6b93b" stroke="#2d1f16" stroke-width="2.5"/>
+              <!-- Hand holding wand -->
+              <circle cx="122" cy="120" r="7.5" fill="#ffe2c6" stroke="#2d1f16" stroke-width="2.8"/>
+              <circle cx="58" cy="120" r="7.5" fill="#ffe2c6" stroke="#2d1f16" stroke-width="2.8"/>
+            </svg>
+          </div>
+          <div class="fighter-card">
+            <div class="fighter-name-row">
+              <span class="fighter-name">小小魔法師</span>
+              <span class="fighter-tag is-hero">勇者</span>
+            </div>
+            <div class="hp-track"><div class="hp-fill" id="arena-hero-bar" style="width: 100%;"></div></div>
+            <div class="hp-meta">
+              <span id="arena-hero-hp">100 / 100 HP</span>
+              <span id="arena-hero-atk">⚔️ 10 攻</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- VS & Magic Bolt -->
+        <div class="vs-pill" aria-hidden="true">VS</div>
+        <div class="magic-bolt" id="magic-bolt" aria-hidden="true">🌟✨</div>
+
+        <!-- Monster Side -->
+        <div class="fighter-box">
+          <div class="float-dmg" id="monster-float-dmg"></div>
+          <div class="sprite-wrap" id="monster-sprite"></div>
+          <div class="fighter-card is-monster">
+            <div class="fighter-name-row">
+              <span class="fighter-name" id="monster-name">沙漠野狼</span>
+              <span class="fighter-tag" id="monster-stage-tag">第 1 關</span>
+            </div>
+            <div class="hp-track"><div class="hp-fill is-monster" id="arena-monster-bar" style="width: 100%;"></div></div>
+            <div class="hp-meta">
+              <span id="arena-monster-hp">60 / 60 HP</span>
+              <span id="arena-monster-atk">💥 攻擊力 12</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Question & Options -->
+    <div class="quiz-header">
+      <span class="quiz-pill" id="quiz-counter">第 1 回合 ・ 題庫試煉</span>
+      <span class="streak-pill" id="quiz-streak">🔥 連續答對：0 題</span>
+    </div>
+    <h2 class="question-text" id="question-text">題目載入中…</h2>
+    <div class="options-grid" id="options-grid"></div>
+
+    <!-- Immediate Feedback Box -->
+    <div class="feedback-box is-hidden" id="feedback-box" role="status" aria-live="polite">
+      <div class="feedback-copy">
+        <p class="feedback-title" id="feedback-title"></p>
+        <p class="feedback-detail" id="feedback-detail"></p>
+      </div>
+      <button type="button" class="btn btn-primary" id="btn-next-turn" onclick="nextTurn()">下一題 ➔</button>
+    </div>
+  </main>
+
+  <!-- WOODEN ADVENTURER SHOP PANEL -->
+  <section class="wooden-shop is-hidden" id="panel-shop" aria-label="冒險補給商店">
+    <div class="shop-awning" aria-hidden="true"></div>
+    <div class="shop-banner">
+      <div class="shop-title-wrap">
+        <div class="shop-sign">🪵 旅人木屋補給站</div>
+        <div>
+          <p class="shop-sub" id="shop-victory-msg">恭喜打敗怪物！用金幣購買補給品再出發吧！</p>
+        </div>
+      </div>
+      <div class="shop-wallet" id="shop-wallet">🪙 持有金幣：0 枚</div>
+    </div>
+
+    <div class="shop-body">
+      <div class="shop-toast" id="shop-toast">歡迎光臨木屋商店！挑選能幫助下一場試煉的裝備吧。</div>
+
+      <div class="shop-shelf">
+        <!-- Potion -->
+        <article class="shop-item-card">
+          <div class="item-art" aria-hidden="true">
+            <svg viewBox="0 0 90 90">
+              <rect x="36" y="10" width="18" height="12" rx="4" fill="#c88d55" stroke="#2d1f16" stroke-width="2.5"/>
+              <path d="M35 22 L55 22 L55 32 Q74 44 70 66 Q66 80 45 80 Q24 80 20 66 Q16 44 35 32 Z" fill="#fde1d5" stroke="#2d1f16" stroke-width="3"/>
+              <path d="M23 55 Q45 48 67 55 Q65 76 45 76 Q25 76 23 55 Z" fill="#c04324"/>
+              <circle cx="38" cy="64" r="4" fill="#fffdf8" opacity="0.7"/>
+              <circle cx="52" cy="58" r="2.5" fill="#fffdf8" opacity="0.7"/>
+              <path d="M45 38 L49 34 A4 4 0 0 1 55 40 L45 50 L35 40 A4 4 0 0 1 41 34 Z" fill="#fffdf8" opacity="0.85"/>
+            </svg>
+          </div>
+          <h3 class="item-name">紅心回血藥水</h3>
+          <p class="item-desc">立即恢復 <strong>35 點 HP</strong>（上限 100），補充冒險體力！</p>
+          <span class="item-price-tag">🪙 25 金幣</span>
+          <button type="button" class="btn btn-primary" id="buy-potion" onclick="buyItem('potion')">購買藥水</button>
+        </article>
+
+        <!-- Crystal -->
+        <article class="shop-item-card">
+          <div class="item-art" aria-hidden="true">
+            <svg viewBox="0 0 90 90">
+              <polygon points="45,8 68,34 58,78 32,78 22,34" fill="#9b6fd1" stroke="#2d1f16" stroke-width="3" stroke-linejoin="round"/>
+              <polygon points="45,8 68,34 45,42 22,34" fill="#c9abef" stroke="#2d1f16" stroke-width="2.2" stroke-linejoin="round"/>
+              <line x1="45" y1="42" x2="45" y2="78" stroke="#2d1f16" stroke-width="2.2"/>
+              <polygon points="18,18 20,23 25,23 21,26 22,31 18,28 14,31 15,26 11,23 16,23" fill="#f6b93b"/>
+              <polygon points="73,16 75,20 79,20 76,23 77,27 73,24 69,27 70,23 67,20 71,20" fill="#f6b93b"/>
+            </svg>
+          </div>
+          <h3 class="item-name">星光攻擊水晶</h3>
+          <p class="item-desc">永久提升魔法攻擊力 <strong>+5 點</strong>，更快打倒強大怪物！</p>
+          <span class="item-price-tag">🪙 40 金幣</span>
+          <button type="button" class="btn btn-secondary" id="buy-crystal" onclick="buyItem('crystal')">購買水晶</button>
+        </article>
+
+        <!-- Revive Charm -->
+        <article class="shop-item-card">
+          <div class="item-art" aria-hidden="true">
+            <svg viewBox="0 0 90 90">
+              <path d="M45 14 C62 14 70 28 70 46 C70 64 58 78 45 78 C32 78 20 64 20 46 C20 28 28 14 45 14 Z" fill="#d8f1ee" stroke="#2d1f16" stroke-width="3"/>
+              <circle cx="45" cy="46" r="16" fill="#12746d" stroke="#2d1f16" stroke-width="2.5"/>
+              <circle cx="45" cy="46" r="7" fill="#f6b93b" stroke="#2d1f16" stroke-width="2"/>
+              <path d="M45 6 L45 16" stroke="#c04324" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="item-name">奇蹟復活符</h3>
+          <p class="item-desc">HP 歸零時自動消耗並復活，立即恢復 <strong>50 點 HP</strong>！</p>
+          <span class="item-price-tag">🪙 55 金幣</span>
+          <button type="button" class="btn btn-teal" id="buy-revive" onclick="buyItem('revive')">購買復活符</button>
+        </article>
+      </div>
+
+      <div class="next-stage-bar">
+        <div class="next-stage-info">
+          <span class="next-stage-label">下一關卡預告</span>
+          <span class="next-stage-title" id="shop-next-preview">第 2 關：沙丘毒蠍（70 HP ｜ 攻擊力 16）</span>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="proceedNextStage()">整備完畢，前往下一關 ➔</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- END / RESULT PANEL -->
+  <section class="panel result-panel is-hidden" id="panel-result" aria-label="試煉結果結算">
+    <div id="result-art" class="sprite-wrap" aria-hidden="true"></div>
+    <div class="rank-badge" id="result-rank">SSS 奇幻旋律大魔導士</div>
+    <h2 class="display-title" id="result-heading">恭喜通過五大試煉！</h2>
+    <p class="subtitle" id="result-summary">你已經熟練掌握《奇幻旋律》的生字、修辭與故事精髓！</p>
+
+    <div class="stats-grid">
+      <div class="stat-tile">
+        <div class="stat-tile-label">總答題數</div>
+        <div class="stat-tile-val" id="stat-total">0 題</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-tile-label">答對題數</div>
+        <div class="stat-tile-val" id="stat-correct">0 題</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-tile-label">答對正確率</div>
+        <div class="stat-tile-val" id="stat-accuracy">0%</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-tile-label">累積獲得金幣</div>
+        <div class="stat-tile-val" id="stat-coins">0 枚</div>
+      </div>
+    </div>
+
+    <div class="wrong-review-box" id="wrong-review-box">
+      <h3 class="wrong-review-title">📒 冒險錯題小筆記</h3>
+      <ul class="wrong-list" id="wrong-list"></ul>
+    </div>
+
+    <button type="button" class="btn btn-primary" onclick="restartAdventure()">🔄 再次挑戰阿拉伯勇士試煉</button>
+  </section>
+
+  <!-- 40-Question Progress Atlas -->
+  <details class="atlas-card">
+    <summary class="atlas-summary">
+      <span>📖 《奇幻旋律》40 題題庫挑戰進度圖鑑（點擊展開／收合）</span>
+      <span id="atlas-count">已答對 0 / 40 題</span>
+    </summary>
+    <div class="atlas-dots" id="atlas-dots"></div>
+  </details>
+</div>
+
+<api-shim></api-shim>
+
+<script>
+// ============================================================
+// 1. COMPLETE 40-QUESTION BANK FROM 《奇幻旋律》
+//    Each entry: id, question, answer (correct), distractors (3)
+// ============================================================
+const QUESTION_BANK = [
+  {
+    id: 1,
+    q: `第十課《奇幻旋律》的文體是什麼？`,
+    a: `詩歌`,
+    d: [`記敘文`, `說明文`, `議論文`]
+  },
+  {
+    id: 2,
+    q: `《奇幻旋律》這一課的作者是誰？`,
+    a: `侯詩瑜`,
+    d: [`林良`, `巧文`, `安徒生`]
+  },
+  {
+    id: 3,
+    q: `課文引言中提到，《奇幻旋律》的靈感與內容來自哪個阿拉伯世界的著名民間故事？`,
+    a: `一千零一夜`,
+    d: [`格林童話`, `安徒生童話`, `伊索寓言`]
+  },
+  {
+    id: 4,
+    q: `課文第一部分開頭用「上下左右」、「東西南北」是描寫什麼概念的詞語？`,
+    a: `空間`,
+    d: [`時間`, `氣候`, `速度`]
+  },
+  {
+    id: 5,
+    q: `課文第五部分用「前後古今」、「分秒時刻」是描寫什麼概念的詞語？`,
+    a: `時間`,
+    d: [`空間`, `溫度`, `距離`]
+  },
+  {
+    id: 6,
+    q: `課名「奇幻旋律」中的「旋律」在課文中主要比喻什麼？`,
+    a: `一千零一夜的故事和神奇物品自我介紹的內容`,
+    d: [`悠揚悅耳的流行歌曲`, `學校鐘聲的音樂`, `詩歌朗讀的音量大小`]
+  },
+  {
+    id: 7,
+    q: `課文中飛天魔毯用哪一句話描寫自己的外形特色？`,
+    a: `輕輕薄薄身子扁`,
+    d: [`頭硬硬，牙尖尖`, `鼻尖尖，臉圓圓`, `身子圓圓胖嘟嘟`]
+  },
+  {
+    id: 8,
+    q: `飛天魔毯主要具備哪種神奇功能？`,
+    a: `上天下地高速飛行載人離開危險`,
+    d: [`聽到暗語張嘴開門`, `揉搓後召喚巨人送心願`, `預測未來的疾病`]
+  },
+  {
+    id: 9,
+    q: `課文中黃金洞穴用哪一句話描寫自己的外形特徵？`,
+    a: `頭硬硬，牙尖尖`,
+    d: [`輕輕薄薄身子扁`, `鼻尖尖，臉圓圓`, `身體長長軟綿綿`]
+  },
+  {
+    id: 10,
+    q: `要讓黃金洞穴打開大門，必須念出什麼祕密暗語？`,
+    a: `芝麻芝麻請開門`,
+    d: [`西瓜西瓜請開門`, `蘋果蘋果快開門`, `神燈神燈請開門`]
+  },
+  {
+    id: 11,
+    q: `黃金洞穴唱著「只怕你心思一轉起貪念，困在我的肚裡面」，主要是因為什麼原因？`,
+    a: `洞穴只有一個出口，起貪念拿太多金寶容易被大盜發現困在洞裡`,
+    d: [`洞穴裡有許多猛獸會吃掉貪心的人`, `洞穴會自動縮小變成一個小盒子`, `洞穴裡的黃金會變成吃人的石頭`]
+  },
+  {
+    id: 12,
+    q: `課文中神奇油燈用哪一句話來描述自己的外形？`,
+    a: `鼻尖尖，臉圓圓`,
+    d: [`頭硬硬，牙尖尖`, `輕輕薄薄身子扁`, `四四方方大嘴巴`]
+  },
+  {
+    id: 13,
+    q: `要讓神奇油燈的神燈巨人出現，需要做什麼動作？`,
+    a: `揉揉臉龐搓鼻尖`,
+    d: [`拍手三下念暗號`, `倒出燈油點燃火焰`, `輕輕敲擊油燈底部`]
+  },
+  {
+    id: 14,
+    q: `神奇油燈召喚出的神燈巨人能為主人做什麼事？`,
+    a: `報答恩情實現心願`,
+    d: [`載主人飛到天邊`, `變出許多黃金洞穴`, `阻擋強盜進入家門`]
+  },
+  {
+    id: 15,
+    q: `課文中「輕輕薄薄身子扁」、「頭硬硬，牙尖尖」、「鼻尖尖，臉圓圓」運用了什麼修辭技巧？`,
+    a: `類疊（疊字）`,
+    d: [`設問`, `引用`, `誇飾`]
+  },
+  {
+    id: 16,
+    q: `課文中讓魔毯、洞穴、油燈以「我」自稱並唱出自我介紹，是運用了什麼修辭法？`,
+    a: `轉化（擬人）`,
+    d: [`譬喻`, `排比`, `映襯`]
+  },
+  {
+    id: 17,
+    q: `整篇課文的結構是屬於哪一種常見的寫作架構？`,
+    a: `總—分—總`,
+    d: [`起—承—轉—合`, `順敘倒敘交替`, `並列分述無總結`]
+  },
+  {
+    id: 18,
+    q: `課文開頭寫「中東世界雖遙遠，奇幻旋律在耳邊」，最後寫「中東再也不遙遠，奇幻旋律已傳遍」，這種寫作技巧稱為什麼？`,
+    a: `首尾呼應`,
+    d: [`倒敘鋪陳`, `借景抒情`, `開門見山`]
+  },
+  {
+    id: 19,
+    q: `「奇幻旋律在耳邊」的短語結構是「形容詞＋名詞＋在＋位置」，下列何者結構與它完全相同？`,
+    a: `稀奇寶物在洞裡`,
+    d: [`飛天魔毯載著人`, `大步走向藏寶洞`, `美好風光到眼前`]
+  },
+  {
+    id: 20,
+    q: `課文中「一轉眼」和「一瞬間」都是用來形容什麼？`,
+    a: `極短的時間`,
+    d: [`極長的時間`, `遙遠的距離`, `狹小的空間`]
+  },
+  {
+    id: 21,
+    q: `成語「天馬行空」在課文中主要用來形容什麼？`,
+    a: `才思奔放灑脫自由，富於奇幻想像`,
+    d: [`跑得非常快的駿馬`, `只能在天空飛翔的天馬`, `漫無目的的胡思亂想`]
+  },
+  {
+    id: 22,
+    q: `「千山萬水」在課文「千山萬水來體驗」中是什麼意思？`,
+    a: `山川眾多而交錯，形容路途遙遠險阻`,
+    d: [`一千座高山和一萬條河流`, `風景秀麗如畫的山林`, `遇到困難走投無路`]
+  },
+  {
+    id: 23,
+    q: `「山珍海味」是指什麼樣的食物？`,
+    a: `山野與海洋出產的珍美豐盛菜肴`,
+    d: [`只有在山上種植的蔬菜`, `新鮮捕撈的海產魚貝`, `平凡清淡的家常便飯`]
+  },
+  {
+    id: 24,
+    q: `「榮華富貴」的詞義是什麼？`,
+    a: `顯榮發達，財多位尊`,
+    d: [`身體健康長命百歲`, `居住在風景秀麗的深山`, `結交天下各地的朋友`]
+  },
+  {
+    id: 25,
+    q: `下列哪一個「旋」字的讀音與其他三者「不同」？`,
+    a: `旋風`,
+    d: [`旋律`, `旋轉`, `凱旋`]
+  },
+  {
+    id: 26,
+    q: `下列哪一個「扁」字的讀音讀作「ㄆㄧㄢ」？`,
+    a: `一葉扁舟`,
+    d: [`扁平`, `扁擔`, `看扁`]
+  },
+  {
+    id: 27,
+    q: `根據本課「我會認字」，加上部首「馬」與部件「扁」組合而成的字是什麼？`,
+    a: `騙`,
+    d: [`編`, `偏`, `翩`]
+  },
+  {
+    id: 28,
+    q: `根據本課「我會認字」，加上部首「竹」與部件「扁」組合而成的字是什麼？`,
+    a: `篇`,
+    d: [`匾`, `偏`, `遍`]
+  },
+  {
+    id: 29,
+    q: `根據本課「我會認字」，加上部首「羽」與部件「扁」組合而成的字是什麼？`,
+    a: `翩`,
+    d: [`編`, `騙`, `遍`]
+  },
+  {
+    id: 30,
+    q: `根據本課「我會認字」，下列「扁字族」的字中，哪一個字的讀音不是「ㄅㄧㄢ」或「ㄆㄧㄢ」？`,
+    a: `遍（ㄅㄧㄢˋ）`,
+    d: [`編（ㄅㄧㄢ）`, `偏（ㄆㄧㄢ）`, `篇（ㄆㄧㄢ）`]
+  },
+  {
+    id: 31,
+    q: `「王爺爺年輕時喜歡到處遊覽美麗的山水景致」，這句話中的劃線處最適合替換為哪一個成語？`,
+    a: `遊山玩水`,
+    d: [`跋山涉水`, `依山傍水`, `窮山惡水`]
+  },
+  {
+    id: 32,
+    q: `「探險家不畏艱難，走過漫長險阻的路途」，最適合用下列哪一個成語來形容？`,
+    a: `跋山涉水`,
+    d: [`遊山玩水`, `依山傍水`, `青山綠水`]
+  },
+  {
+    id: 33,
+    q: `「這座村莊背靠著高山，前面緊臨著清澈的河流，風景清幽」，最適合用哪一個成語形容？`,
+    a: `依山傍水`,
+    d: [`跋山涉水`, `奇山異水`, `山窮水盡`]
+  },
+  {
+    id: 34,
+    q: `下列哪一個包含「山、水」的四字詞語，意思是指「形勢特別罕見的山水風景」？`,
+    a: `奇山異水`,
+    d: [`青山綠水`, `依山傍水`, `遊山玩水`]
+  },
+  {
+    id: 35,
+    q: `下列哪一個成語「不是」用來形容美好的山水風景？`,
+    a: `山窮水盡`,
+    d: [`青山綠水`, `山明水秀`, `山光水色`]
+  },
+  {
+    id: 36,
+    q: `習作閱讀《芝麻開門》中，阿里巴巴上山砍柴時躲在一旁，看見誰來到山壁前大喊暗語？`,
+    a: `強盜首領`,
+    d: [`魔法師`, `哥哥戈西母`, `國王的士兵`]
+  },
+  {
+    id: 37,
+    q: `習作閱讀《芝麻開門》中，哥哥戈西母進入山洞後為什麼最後落入危險之中？`,
+    a: `因貪心失去理智裝金寶停不下來，忘了大盜會回來`,
+    d: [`因為山洞的暗號突然失效門打不開`, `因為他遇到了可怕的神燈巨人追趕`, `因為弟弟故意向強盜告密陷害他`]
+  },
+  {
+    id: 38,
+    q: `課文聆聽活動《阿拉丁與神燈》中，魔法師把阿拉丁騙到山上的真正目的是什麼？`,
+    a: `要阿拉丁替他進入狹窄地道拿取神燈`,
+    d: [`要分給阿拉丁洞穴裡的成堆珠寶`, `要教導阿拉丁高深的魔法飛行術`, `要收阿拉丁為徒弟傳承魔法衣缽`]
+  },
+  {
+    id: 39,
+    q: `課文聆聽活動《阿拉丁與神燈》中，阿拉丁在石門被關上後，是如何召喚出燈神的？`,
+    a: `無意中用手擦了油燈一下`,
+    d: [`對著油燈念咒語「芝麻開門」`, `把油燈裡的燈油倒在地上點燃`, `大聲對著石門呼喊救命求助`]
+  },
+  {
+    id: 40,
+    q: `教學指引中提到，朗讀這篇押韻詩歌進行「美讀」時，最關鍵的教學原則是什麼？`,
+    a: `深入理解文意後，讓聲音表達與文本情感達到一致`,
+    d: [`刻意加大音量，強行做出誇張的抑揚頓挫`, `每一行詩句都要用完全相同的拍子快速念過`, `單純模仿老師的語調朗讀，不需思考文字意涵`]
+  }
+];
+
+// ============================================================
+// 2. MONSTER DEFINITIONS (5 STAGES) & HAND-DRAWN SVG SPRITES
+// ============================================================
+const STAGES = [
+  {
+    id: 0,
+    name: `沙漠野狼`,
+    title: `第 1 關`,
+    maxHp: 60,
+    atk: 12,
+    coinPerHit: 15,
+    clearBonus: 20,
+    svg: `<svg viewBox="0 0 180 180" aria-label="野狼立繪">
+      <ellipse cx="92" cy="164" rx="48" ry="9" fill="#c89d6c" opacity="0.45"/>
+      <!-- Bushy tail -->
+      <path d="M126 128 Q162 118 158 88 Q144 96 136 108 Q128 114 122 124 Z" fill="#8b7d72" stroke="#2d1f16" stroke-width="3.2" stroke-linejoin="round"/>
+      <!-- Body -->
+      <ellipse cx="98" cy="126" rx="34" ry="25" fill="#9c8d82" stroke="#2d1f16" stroke-width="3.2"/>
+      <ellipse cx="86" cy="130" rx="18" ry="15" fill="#e6dccf"/>
+      <!-- Legs -->
+      <path d="M72 142 L68 160 M86 144 L84 162 M110 144 L112 162 M122 140 L126 158" stroke="#2d1f16" stroke-width="6" stroke-linecap="round"/>
+      <!-- Ears -->
+      <polygon points="56,56 46,24 74,42" fill="#8b7d72" stroke="#2d1f16" stroke-width="3.2" stroke-linejoin="round"/>
+      <polygon points="58,50 53,33 69,43" fill="#f2b8a2"/>
+      <polygon points="94,42 114,22 114,56" fill="#8b7d72" stroke="#2d1f16" stroke-width="3.2" stroke-linejoin="round"/>
+      <polygon points="98,43 110,31 110,50" fill="#f2b8a2"/>
+      <!-- Head -->
+      <circle cx="84" cy="74" r="31" fill="#9c8d82" stroke="#2d1f16" stroke-width="3.2"/>
+      <!-- Snout -->
+      <ellipse cx="64" cy="84" rx="20" ry="13" fill="#e6dccf" stroke="#2d1f16" stroke-width="3"/>
+      <circle cx="48" cy="80" r="5.5" fill="#2d1f16"/>
+      <!-- Fangs -->
+      <polygon points="54,93 58,101 62,93" fill="#fffdf8" stroke="#2d1f16" stroke-width="1.8"/>
+      <polygon points="68,93 72,101 76,93" fill="#fffdf8" stroke="#2d1f16" stroke-width="1.8"/>
+      <!-- Fierce eyes -->
+      <path d="M62 64 L76 70" stroke="#2d1f16" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M100 64 L86 70" stroke="#2d1f16" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="70" cy="72" r="4" fill="#f6b93b" stroke="#2d1f16" stroke-width="1.8"/>
+      <circle cx="94" cy="72" r="4" fill="#f6b93b" stroke="#2d1f16" stroke-width="1.8"/>
+    </svg>`
+  },
+  {
+    id: 1,
+    name: `沙丘毒蠍`,
+    title: `第 2 關`,
+    maxHp: 70,
+    atk: 16,
+    coinPerHit: 18,
+    clearBonus: 25,
+    svg: `<svg viewBox="0 0 180 180" aria-label="毒蠍立繪">
+      <ellipse cx="90" cy="164" rx="52" ry="9" fill="#c89d6c" opacity="0.45"/>
+      <!-- Curved venomous tail -->
+      <path d="M122 126 Q158 112 156 76 Q154 44 128 36 Q114 34 110 46" fill="none" stroke="#6c4399" stroke-width="16" stroke-linecap="round"/>
+      <path d="M122 126 Q158 112 156 76 Q154 44 128 36 Q114 34 110 46" fill="none" stroke="#2d1f16" stroke-width="3.2" stroke-linecap="round"/>
+      <!-- Stinger & poison drop -->
+      <polygon points="108,42 94,54 114,54" fill="#c04324" stroke="#2d1f16" stroke-width="2.5"/>
+      <circle cx="92" cy="64" r="4.5" fill="#1f7a3e"/>
+      <!-- Legs -->
+      <path d="M66 138 L46 154 M78 142 L62 160 M102 142 L116 160 M114 138 L134 154" stroke="#2d1f16" stroke-width="4.5" stroke-linecap="round"/>
+      <!-- Armored Body -->
+      <ellipse cx="90" cy="120" rx="40" ry="26" fill="#8b4d9e" stroke="#2d1f16" stroke-width="3.2"/>
+      <path d="M64 112 Q90 102 116 112 M60 124 Q90 114 120 124" fill="none" stroke="#c9abef" stroke-width="3"/>
+      <!-- Left & Right Pincers -->
+      <path d="M54 116 Q30 102 28 80 Q36 70 46 84 Q42 92 50 92 Q56 76 62 84 Q62 102 58 112" fill="#c04324" stroke="#2d1f16" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M118 112 Q132 96 124 80 Q116 74 112 86 Q118 92 110 94 Q104 80 98 86 Q102 102 110 112" fill="#c04324" stroke="#2d1f16" stroke-width="3" stroke-linejoin="round"/>
+      <!-- Eyes -->
+      <circle cx="76" cy="106" r="6" fill="#f6b93b" stroke="#2d1f16" stroke-width="2.5"/>
+      <circle cx="75" cy="106" r="2.2" fill="#2d1f16"/>
+      <circle cx="96" cy="106" r="6" fill="#f6b93b" stroke="#2d1f16" stroke-width="2.5"/>
+      <circle cx="95" cy="106" r="2.2" fill="#2d1f16"/>
+      <!-- Grumpy brow -->
+      <path d="M68 96 L82 101 M104 96 L90 101" stroke="#2d1f16" stroke-width="3" stroke-linecap="round"/>
+    </svg>`
+  },
+  {
+    id: 2,
+    name: `洞窟惡鬼`,
+    title: `第 3 關`,
+    maxHp: 80,
+    atk: 20,
+    coinPerHit: 20,
+    clearBonus: 30,
+    svg: `<svg viewBox="0 0 180 180" aria-label="惡鬼立繪">
+      <ellipse cx="90" cy="166" rx="50" ry="9" fill="#c89d6c" opacity="0.45"/>
+      <!-- Spiked Club -->
+      <path d="M132 118 L156 54 L168 58 L142 124 Z" fill="#85522f" stroke="#2d1f16" stroke-width="3"/>
+      <circle cx="152" cy="64" r="3.5" fill="#ebd9bd" stroke="#2d1f16" stroke-width="1.5"/>
+      <circle cx="163" cy="72" r="3.5" fill="#ebd9bd" stroke="#2d1f16" stroke-width="1.5"/>
+      <circle cx="147" cy="82" r="3.5" fill="#ebd9bd" stroke="#2d1f16" stroke-width="1.5"/>
+      <!-- Body -->
+      <path d="M52 100 Q46 146 58 156 L122 156 Q134 146 128 100 Z" fill="#12746d" stroke="#2d1f16" stroke-width="3.2"/>
+      <!-- Loincloth / belt -->
+      <path d="M54 134 L126 134 L122 154 L58 154 Z" fill="#f6b93b" stroke="#2d1f16" stroke-width="2.8"/>
+      <!-- Horns -->
+      <polygon points="58,52 44,24 72,40" fill="#fffdf8" stroke="#2d1f16" stroke-width="3" stroke-linejoin="round"/>
+      <polygon points="122,52 136,24 108,40" fill="#fffdf8" stroke="#2d1f16" stroke-width="3" stroke-linejoin="round"/>
+      <!-- Head -->
+      <circle cx="90" cy="74" r="36" fill="#21968d" stroke="#2d1f16" stroke-width="3.2"/>
+      <!-- Wild hair -->
+      <path d="M62 46 Q74 30 90 42 Q106 30 118 46" fill="#c04324" stroke="#2d1f16" stroke-width="3"/>
+      <!-- Eyes -->
+      <circle cx="75" cy="70" r="6.5" fill="#fffdf8" stroke="#2d1f16" stroke-width="2.5"/>
+      <circle cx="74" cy="70" r="3" fill="#2d1f16"/>
+      <circle cx="105" cy="70" r="6.5" fill="#fffdf8" stroke="#2d1f16" stroke-width="2.5"/>
+      <circle cx="104" cy="70" r="3" fill="#2d1f16"/>
+      <path d="M66 60 L82 65 M114 60 L98 65" stroke="#2d1f16" stroke-width="3.5" stroke-linecap="round"/>
+      <!-- Mouth & tusks -->
+      <path d="M70 92 Q90 84 110 92" fill="none" stroke="#2d1f16" stroke-width="3.2"/>
+      <polygon points="72,92 77,82 82,92" fill="#fffdf8" stroke="#2d1f16" stroke-width="2"/>
+      <polygon points="98,92 103,82 108,92" fill="#fffdf8" stroke="#2d1f16" stroke-width="2"/>
+    </svg>`
+  },
+  {
+    id: 3,
+    name: `熾焰巨龍`,
+    title: `第 4 關`,
+    maxHp: 90,
+    atk: 25,
+    coinPerHit: 25,
+    clearBonus: 35,
+    svg: `<svg viewBox="0 0 180 180" aria-label="巨龍立繪">
+      <ellipse cx="90" cy="166" rx="54" ry="9" fill="#c89d6c" opacity="0.45"/>
+      <!-- Wings -->
+      <path d="M112 88 Q156 38 168 72 Q152 84 156 102 Q134 98 118 114 Z" fill="#f6b93b" stroke="#2d1f16" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M68 88 Q24 38 14 72 Q30 84 26 102 Q48 98 64 114 Z" fill="#f6b93b" stroke="#2d1f16" stroke-width="3" stroke-linejoin="round"/>
+      <!-- Tail -->
+      <path d="M122 142 Q156 146 164 126" fill="none" stroke="#c04324" stroke-width="11" stroke-linecap="round"/>
+      <polygon points="164,126 174,116 170,134" fill="#f6b93b" stroke="#2d1f16" stroke-width="2"/>
+      <!-- Body -->
+      <ellipse cx="90" cy="126" rx="36" ry="30" fill="#c04324" stroke="#2d1f16" stroke-width="3.2"/>
+      <ellipse cx="90" cy="130" rx="22" ry="22" fill="#fde1d5"/>
+      <path d="M74 122 L106 122 M72 134 L108 134" stroke="#c04324" stroke-width="2.5"/>
+      <!-- Dragon Head -->
+      <path d="M56 76 Q56 42 90 42 Q124 42 124 76 Q124 102 90 102 Q56 102 56 76 Z" fill="#d9532f" stroke="#2d1f16" stroke-width="3.2"/>
+      <!-- Horns -->
+      <polygon points="68,46 54,18 80,40" fill="#f6b93b" stroke="#2d1f16" stroke-width="2.8"/>
+      <polygon points="112,46 126,18 100,40" fill="#f6b93b" stroke="#2d1f16" stroke-width="2.8"/>
+      <!-- Fierce Eyes -->
+      <circle cx="74" cy="68" r="6" fill="#fffdf8" stroke="#2d1f16" stroke-width="2.5"/>
+      <ellipse cx="74" cy="68" rx="2.2" ry="4.5" fill="#2d1f16"/>
+      <circle cx="106" cy="68" r="6" fill="#fffdf8" stroke="#2d1f16" stroke-width="2.5"/>
+      <ellipse cx="106" cy="68" rx="2.2" ry="4.5" fill="#2d1f16"/>
+      <!-- Little Flame -->
+      <path d="M40 86 Q24 80 18 92 Q28 96 22 104 Q38 104 46 92 Z" fill="#f6b93b" stroke="#c04324" stroke-width="2.2"/>
+      <!-- Nostrils -->
+      <circle cx="80" cy="84" r="2.5" fill="#2d1f16"/>
+      <circle cx="100" cy="84" r="2.5" fill="#2d1f16"/>
+    </svg>`
+  },
+  {
+    id: 4,
+    name: `暗影魔王`,
+    title: `第 5 關・最終魔王`,
+    maxHp: 100,
+    atk: 30,
+    coinPerHit: 30,
+    clearBonus: 60,
+    svg: `<svg viewBox="0 0 180 180" aria-label="最終魔王立繪">
+      <ellipse cx="90" cy="166" rx="56" ry="10" fill="#6c4399" opacity="0.32"/>
+      <!-- Dark Cape -->
+      <path d="M36 90 Q24 148 36 160 L144 160 Q156 148 144 90 Q116 74 90 78 Q64 74 36 90 Z" fill="#3a2059" stroke="#2d1f16" stroke-width="3.2"/>
+      <!-- Royal Robe -->
+      <path d="M58 96 L50 156 L130 156 L122 96 Z" fill="#6c4399" stroke="#2d1f16" stroke-width="3"/>
+      <polygon points="90,104 102,126 90,148 78,126" fill="#f6b93b" stroke="#2d1f16" stroke-width="2.2"/>
+      <!-- Giant Curved Crown Horns -->
+      <path d="M56 54 Q30 34 38 12 Q52 26 66 44" fill="#2d1f16" stroke="#f6b93b" stroke-width="2.5"/>
+      <path d="M124 54 Q150 34 142 12 Q128 26 114 44" fill="#2d1f16" stroke="#f6b93b" stroke-width="2.5"/>
+      <!-- Golden Crown -->
+      <polygon points="64,48 70,24 84,38 90,18 96,38 110,24 116,48" fill="#f6b93b" stroke="#2d1f16" stroke-width="2.8" stroke-linejoin="round"/>
+      <!-- Head -->
+      <circle cx="90" cy="74" r="32" fill="#4f3275" stroke="#2d1f16" stroke-width="3.2"/>
+      <!-- Glowing Eyes -->
+      <polygon points="68,68 82,72 72,78" fill="#f6b93b"/>
+      <polygon points="112,68 98,72 108,78" fill="#f6b93b"/>
+      <!-- Evil Grin -->
+      <path d="M74 90 Q90 98 106 90" fill="none" stroke="#fffdf8" stroke-width="3" stroke-linecap="round"/>
+      <!-- Dark Scepter -->
+      <line x1="34" y1="152" x2="26" y2="62" stroke="#85522f" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="26" cy="54" r="12" fill="#c04324" stroke="#f6b93b" stroke-width="3"/>
+      <circle cx="23" cy="50" r="3.5" fill="#fffdf8" opacity="0.8"/>
+    </svg>`
+  }
+];
+
+const HERO_MAX_HP = 100;
+const BASE_ATK = 10;
+const SHOP_PRICES = {
+  potion: 25,
+  crystal: 40,
+  revive: 55
+};
+
+// ============================================================
+// 3. GAME STATE & PERSISTENCE
+// ============================================================
+let gameState = createInitialState();
+let audioCtx = null;
+
+function createInitialState() {
+  return {
+    phase: `battle`, // 'battle' | 'shop' | 'victory' | 'gameover'
+    hp: HERO_MAX_HP,
+    coins: 0,
+    totalCoinsEarned: 0,
+    atkBonus: 0,
+    revives: 0,
+    stageIdx: 0,
+    monsterHp: STAGES[0].maxHp,
+    deck: shuffleArray(QUESTION_BANK.map(function(q) { return q.id; })),
+    deckCursor: 0,
+    currentQId: null,
+    currentOptions: [],
+    turnCount: 0,
+    streak: 0,
+    answeredCurrent: false,
+    lastResult: null,
+    totalAnswered: 0,
+    totalCorrect: 0,
+    atlasStatus: {}, // { [id]: 'ok' | 'miss' }
+    wrongLog: [],    // [{ id, q, a }]
+    soundEnabled: true
+  };
+}
+
+function shuffleArray(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = copy[i];
+    copy[i] = copy[j];
+    copy[j] = tmp;
+  }
+  return copy;
+}
+
+function getQuestionById(id) {
+  for (let i = 0; i < QUESTION_BANK.length; i++) {
+    if (QUESTION_BANK[i].id === id) return QUESTION_BANK[i];
+  }
+  return QUESTION_BANK[0];
+}
+
+function dealNextQuestion() {
+  if (gameState.deckCursor >= gameState.deck.length) {
+    // Prioritize missed questions first if the player goes beyond 40 turns
+    const missedIds = [];
+    const otherIds = [];
+    for (let i = 0; i < QUESTION_BANK.length; i++) {
+      const qid = QUESTION_BANK[i].id;
+      if (gameState.atlasStatus[qid] === `miss`) {
+        missedIds.push(qid);
+      } else {
+        otherIds.push(qid);
+      }
+    }
+    gameState.deck = shuffleArray(missedIds).concat(shuffleArray(otherIds));
+    gameState.deckCursor = 0;
+  }
+  const qid = gameState.deck[gameState.deckCursor];
+  gameState.deckCursor += 1;
+  const qObj = getQuestionById(qid);
+  const rawOptions = [
+    { text: qObj.a, isCorrect: true },
+    { text: qObj.d[0], isCorrect: false },
+    { text: qObj.d[1], isCorrect: false },
+    { text: qObj.d[2], isCorrect: false }
+  ];
+  gameState.currentQId = qid;
+  gameState.currentOptions = shuffleArray(rawOptions);
+  gameState.turnCount += 1;
+  gameState.answeredCurrent = false;
+  gameState.lastResult = null;
+}
+
+async function saveGameState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+      await window.notebookAppApi.setAppState(gameState);
+    }
+  } catch (err) {
+    // Graceful no-op outside host
+  }
+}
+
+async function initGame() {
+  let loaded = null;
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+      loaded = await window.notebookAppApi.getAppState();
+    }
+  } catch (err) {
+    loaded = null;
+  }
+
+  if (loaded && typeof loaded.hp === `number` && Array.isArray(loaded.deck)) {
+    gameState = Object.assign(createInitialState(), loaded);
+    if (!gameState.currentQId || !Array.isArray(gameState.currentOptions) || gameState.currentOptions.length !== 4) {
+      dealNextQuestion();
+    }
+  } else {
+    gameState = createInitialState();
+    dealNextQuestion();
+  }
+
+  renderAll();
+  await saveGameState();
+
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+      window.notebookAppApi.notifyAppReady();
+    }
+  } catch (err) {
+    // Ignore outside host
+  }
+}
+
+// ============================================================
+// 4. WEB AUDIO SOUND EFFECTS (NO EXTERNAL AUDIO FILES)
+// ============================================================
+function playTone(freq, duration, type, delay) {
+  if (!gameState.soundEnabled) return;
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    if (!audioCtx) audioCtx = new AudioCtx();
+    if (audioCtx.state === `suspended`) audioCtx.resume();
+    const startAt = audioCtx.currentTime + (delay || 0);
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type || `triangle`;
+    osc.frequency.setValueAtTime(freq, startAt);
+    gain.gain.setValueAtTime(0.14, startAt);
+    gain.gain.exponentialRampToValueAtTime(0.001, startAt + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(startAt);
+    osc.stop(startAt + duration);
+  } catch (err) {
+    // Ignore audio block
+  }
+}
+
+function sfxAttack() {
+  playTone(523.25, 0.12, `triangle`, 0);
+  playTone(659.25, 0.12, `triangle`, 0.08);
+  playTone(783.99, 0.22, `sine`, 0.16);
+}
+function sfxHurt() {
+  playTone(220, 0.16, `sawtooth`, 0);
+  playTone(155, 0.24, `sawtooth`, 0.12);
+}
+function sfxCoin() {
+  playTone(987.77, 0.09, `sine`, 0);
+  playTone(1318.51, 0.18, `sine`, 0.08);
+}
+function sfxVictory() {
+  playTone(523.25, 0.14, `triangle`, 0);
+  playTone(659.25, 0.14, `triangle`, 0.12);
+  playTone(783.99, 0.14, `triangle`, 0.24);
+  playTone(1046.5, 0.35, `triangle`, 0.36);
+}
+function sfxRevive() {
+  playTone(440, 0.15, `sine`, 0);
+  playTone(554.37, 0.15, `sine`, 0.11);
+  playTone(659.25, 0.15, `sine`, 0.22);
+  playTone(880, 0.3, `sine`, 0.33);
+}
+
+// ============================================================
+// 5. HOISTED EVENT HANDLERS (onclick)
+// ============================================================
+function toggleSound() {
+  gameState.soundEnabled = !gameState.soundEnabled;
+  renderHeaderControls();
+  saveGameState();
+}
+
+function handleResetClick(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.classList.remove(`btn-soft`);
+    btn.classList.add(`btn-danger-arm`);
+    btn.textContent = `再點一次確認重來`;
+    setTimeout(function() {
+      if (btn && btn.dataset.armed === `true`) {
+        btn.dataset.armed = `false`;
+        btn.classList.remove(`btn-danger-arm`);
+        btn.classList.add(`btn-soft`);
+        btn.textContent = `🔄 重新冒險`;
+      }
+    }, 3500);
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.classList.remove(`btn-danger-arm`);
+  btn.classList.add(`btn-soft`);
+  btn.textContent = `🔄 重新冒險`;
+  restartAdventure();
+}
+
+function selectOption(optIdx) {
+  if (gameState.phase !== `battle` || gameState.answeredCurrent) return;
+  const opt = gameState.currentOptions[optIdx];
+  if (!opt) return;
+
+  const qObj = getQuestionById(gameState.currentQId);
+  const stage = STAGES[gameState.stageIdx];
+  gameState.answeredCurrent = true;
+  gameState.totalAnswered += 1;
+
+  if (opt.isCorrect) {
+    gameState.totalCorrect += 1;
+    gameState.streak += 1;
+    if (gameState.atlasStatus[qObj.id] !== `ok`) {
+      gameState.atlasStatus[qObj.id] = `ok`;
+    }
+
+    const dmg = BASE_ATK + gameState.atkBonus;
+    const coinGain = stage.coinPerHit;
+    gameState.monsterHp = Math.max(0, gameState.monsterHp - dmg);
+    gameState.coins += coinGain;
+    gameState.totalCoinsEarned += coinGain;
+
+    let clearExtra = 0;
+    if (gameState.monsterHp === 0) {
+      clearExtra = stage.clearBonus;
+      gameState.coins += clearExtra;
+      gameState.totalCoinsEarned += clearExtra;
+    }
+
+    gameState.lastResult = {
+      isCorrect: true,
+      selectedIdx: optIdx,
+      dmg: dmg,
+      coinGain: coinGain,
+      clearExtra: clearExtra,
+      revived: false,
+      correctAnswer: qObj.a
+    };
+
+    sfxAttack();
+    triggerBattleAnimation(`heroHit`, dmg);
+  } else {
+    gameState.streak = 0;
+    if (!gameState.atlasStatus[qObj.id]) {
+      gameState.atlasStatus[qObj.id] = `miss`;
+    }
+    recordWrongQuestion(qObj);
+
+    const enemyDmg = stage.atk;
+    gameState.hp = Math.max(0, gameState.hp - enemyDmg);
+
+    let revived = false;
+    if (gameState.hp === 0 && gameState.revives > 0) {
+      gameState.revives -= 1;
+      gameState.hp = 50;
+      revived = true;
+      sfxRevive();
+      triggerBattleAnimation(`revive`, 50);
+    } else {
+      sfxHurt();
+      triggerBattleAnimation(`monsterHit`, enemyDmg);
+    }
+
+    gameState.lastResult = {
+      isCorrect: false,
+      selectedIdx: optIdx,
+      dmg: enemyDmg,
+      coinGain: 0,
+      clearExtra: 0,
+      revived: revived,
+      correctAnswer: qObj.a
+    };
+  }
+
+  renderAll();
+  saveGameState();
+}
+
+function recordWrongQuestion(qObj) {
+  for (let i = 0; i < gameState.wrongLog.length; i++) {
+    if (gameState.wrongLog[i].id === qObj.id) return;
+  }
+  gameState.wrongLog.push({ id: qObj.id, q: qObj.q, a: qObj.a });
+}
+
+function nextTurn() {
+  if (gameState.phase !== `battle` || !gameState.answeredCurrent) return;
+
+  // Defeated?
+  if (gameState.hp <= 0) {
+    gameState.phase = `gameover`;
+    renderAll();
+    saveGameState();
+    return;
+  }
+
+  // Monster defeated?
+  if (gameState.monsterHp <= 0) {
+    if (gameState.stageIdx >= STAGES.length - 1) {
+      gameState.phase = `victory`;
+      sfxVictory();
+      renderAll();
+      saveGameState();
+      return;
+    } else {
+      gameState.phase = `shop`;
+      sfxCoin();
+      const toast = document.getElementById(`shop-toast`);
+      if (toast) {
+        toast.textContent = `打敗了「${STAGES[gameState.stageIdx].name}」！挑選能幫助下一關的補給品吧！`;
+      }
+      renderAll();
+      saveGameState();
+      return;
+    }
+  }
+
+  dealNextQuestion();
+  renderAll();
+  saveGameState();
+}
+
+function buyItem(itemKey) {
+  if (gameState.phase !== `shop`) return;
+  const price = SHOP_PRICES[itemKey];
+  const toast = document.getElementById(`shop-toast`);
+  if (!price || gameState.coins < price) {
+    if (toast) toast.textContent = `金幣不夠喔！繼續打怪就能賺到更多金幣！`;
+    return;
+  }
+
+  if (itemKey === `potion`) {
+    if (gameState.hp >= HERO_MAX_HP) {
+      if (toast) toast.textContent = `❤️ 小小魔法師的體力已經是滿滿的 ${HERO_MAX_HP} HP 囉，省下金幣買其他東西吧！`;
+      return;
+    }
+    gameState.coins -= price;
+    const before = gameState.hp;
+    gameState.hp = Math.min(HERO_MAX_HP, gameState.hp + 35);
+    const gained = gameState.hp - before;
+    sfxRevive();
+    if (toast) toast.textContent = `🧪 喝下紅心回血藥水！恢復了 ${gained} 點 HP（目前 ${gameState.hp} / ${HERO_MAX_HP} HP）。`;
+  } else if (itemKey === `crystal`) {
+    gameState.coins -= price;
+    gameState.atkBonus += 5;
+    sfxCoin();
+    if (toast) toast.textContent = `💎 鑲嵌星光攻擊水晶！魔法攻擊力永久提升至 ${BASE_ATK + gameState.atkBonus} 點！`;
+  } else if (itemKey === `revive`) {
+    gameState.coins -= price;
+    gameState.revives += 1;
+    sfxCoin();
+    if (toast) toast.textContent = `🧿 獲得奇蹟復活符！目前背包共有 ${gameState.revives} 張復活符守護你！`;
+  }
+
+  renderAll();
+  saveGameState();
+}
+
+function proceedNextStage() {
+  if (gameState.phase !== `shop`) return;
+  if (gameState.stageIdx < STAGES.length - 1) {
+    gameState.stageIdx += 1;
+    gameState.monsterHp = STAGES[gameState.stageIdx].maxHp;
+    gameState.phase = `battle`;
+    dealNextQuestion();
+    renderAll();
+    saveGameState();
+  }
+}
+
+function restartAdventure() {
+  const keepSound = gameState.soundEnabled;
+  gameState = createInitialState();
+  gameState.soundEnabled = keepSound;
+  dealNextQuestion();
+  renderAll();
+  saveGameState();
+}
+
+// ============================================================
+// 6. BATTLE VISUAL EFFECTS
+// ============================================================
+function triggerBattleAnimation(kind, amount) {
+  const heroSprite = document.getElementById(`hero-sprite`);
+  const monsterSprite = document.getElementById(`monster-sprite`);
+  const heroFloat = document.getElementById(`hero-float-dmg`);
+  const monsterFloat = document.getElementById(`monster-float-dmg`);
+  const bolt = document.getElementById(`magic-bolt`);
+
+  if (heroSprite) heroSprite.classList.remove(`anim-hero-atk`, `anim-hurt`);
+  if (monsterSprite) monsterSprite.classList.remove(`anim-monster-atk`, `anim-hurt`);
+  if (heroFloat) heroFloat.className = `float-dmg`;
+  if (monsterFloat) monsterFloat.className = `float-dmg`;
+  if (bolt) bolt.className = `magic-bolt`;
+
+  // Force reflow to replay animation cleanly
+  if (heroSprite) void heroSprite.offsetWidth;
+
+  if (kind === `heroHit`) {
+    if (heroSprite) heroSprite.classList.add(`anim-hero-atk`);
+    if (monsterSprite) monsterSprite.classList.add(`anim-hurt`);
+    if (bolt) bolt.classList.add(`is-casting`);
+    if (monsterFloat) {
+      monsterFloat.textContent = `-${amount} HP!`;
+      monsterFloat.classList.add(`is-hit`);
+    }
+  } else if (kind === `monsterHit`) {
+    if (monsterSprite) monsterSprite.classList.add(`anim-monster-atk`);
+    if (heroSprite) heroSprite.classList.add(`anim-hurt`);
+    if (heroFloat) {
+      heroFloat.textContent = `-${amount} HP`;
+      heroFloat.classList.add(`is-hurt`);
+    }
+  } else if (kind === `revive`) {
+    if (heroFloat) {
+      heroFloat.textContent = `✨ 復活 +${amount} HP!`;
+      heroFloat.classList.add(`is-heal`);
+    }
+  }
+}
+
+// ============================================================
+// 7. RENDER FUNCTIONS
+// ============================================================
+function renderAll() {
+  renderHeaderControls();
+  renderStageMap();
+  renderHud();
+  renderPanelsVisibility();
+  if (gameState.phase === `battle`) {
+    renderBattle();
+  } else if (gameState.phase === `shop`) {
+    renderShop();
+  } else {
+    renderResult();
+  }
+  renderAtlas();
+}
+
+function renderHeaderControls() {
+  const soundBtn = document.getElementById(`btn-sound`);
+  if (soundBtn) {
+    soundBtn.textContent = gameState.soundEnabled ? `🔊 音效：開啟` : `🔇 音效：靜音`;
+  }
+}
+
+function renderStageMap() {
+  for (let i = 0; i < STAGES.length; i++) {
+    const el = document.getElementById(`map-step-${i}`);
+    if (!el) continue;
+    el.classList.remove(`is-active`, `is-cleared`);
+    if (gameState.phase === `victory` || i < gameState.stageIdx) {
+      el.classList.add(`is-cleared`);
+    } else if (i === gameState.stageIdx) {
+      if (gameState.phase === `shop`) {
+        el.classList.add(`is-cleared`);
+      } else {
+        el.classList.add(`is-active`);
+      }
+    }
+  }
+}
+
+function renderHud() {
+  const hpPct = Math.round((gameState.hp / HERO_MAX_HP) * 100);
+  const hpText = document.getElementById(`hud-hp-text`);
+  const hpPctEl = document.getElementById(`hud-hp-pct`);
+  const hpBar = document.getElementById(`hud-hp-bar`);
+  const coinsEl = document.getElementById(`hud-coins`);
+  const atkEl = document.getElementById(`hud-atk`);
+  const revEl = document.getElementById(`hud-revives`);
+
+  if (hpText) {
+    hpText.textContent = `${gameState.hp} / ${HERO_MAX_HP} HP`;
+    hpText.classList.remove(`is-mid`, `is-low`);
+    if (hpPct <= 30) hpText.classList.add(`is-low`);
+    else if (hpPct <= 60) hpText.classList.add(`is-mid`);
+  }
+  if (hpPctEl) hpPctEl.textContent = `${hpPct}%`;
+  if (hpBar) {
+    hpBar.style.width = `${hpPct}%`;
+    hpBar.classList.remove(`is-mid`, `is-low`);
+    if (hpPct <= 30) hpBar.classList.add(`is-low`);
+    else if (hpPct <= 60) hpBar.classList.add(`is-mid`);
+  }
+  if (coinsEl) coinsEl.textContent = `${gameState.coins} 枚`;
+  if (atkEl) atkEl.textContent = `${BASE_ATK + gameState.atkBonus} 點`;
+  if (revEl) revEl.textContent = `${gameState.revives} 張`;
+}
+
+function renderPanelsVisibility() {
+  const battle = document.getElementById(`panel-battle`);
+  const shop = document.getElementById(`panel-shop`);
+  const result = document.getElementById(`panel-result`);
+
+  if (battle) battle.classList.toggle(`is-hidden`, gameState.phase !== `battle`);
+  if (shop) shop.classList.toggle(`is-hidden`, gameState.phase !== `shop`);
+  if (result) result.classList.toggle(`is-hidden`, gameState.phase !== `victory` && gameState.phase !== `gameover`);
+}
+
+function renderBattle() {
+  const stage = STAGES[gameState.stageIdx];
+  const heroPct = Math.round((gameState.hp / HERO_MAX_HP) * 100);
+  const monPct = Math.round((gameState.monsterHp / stage.maxHp) * 100);
+
+  const arenaHeroBar = document.getElementById(`arena-hero-bar`);
+  const arenaHeroHp = document.getElementById(`arena-hero-hp`);
+  const arenaHeroAtk = document.getElementById(`arena-hero-atk`);
+  if (arenaHeroBar) {
+    arenaHeroBar.style.width = `${heroPct}%`;
+    arenaHeroBar.classList.remove(`is-mid`, `is-low`);
+    if (heroPct <= 30) arenaHeroBar.classList.add(`is-low`);
+    else if (heroPct <= 60) arenaHeroBar.classList.add(`is-mid`);
+  }
+  if (arenaHeroHp) arenaHeroHp.textContent = `${gameState.hp} / ${HERO_MAX_HP} HP`;
+  if (arenaHeroAtk) arenaHeroAtk.textContent = `⚔️ ${BASE_ATK + gameState.atkBonus} 攻`;
+
+  const monsterSprite = document.getElementById(`monster-sprite`);
+  const monsterName = document.getElementById(`monster-name`);
+  const monsterTag = document.getElementById(`monster-stage-tag`);
+  const arenaMonBar = document.getElementById(`arena-monster-bar`);
+  const arenaMonHp = document.getElementById(`arena-monster-hp`);
+  const arenaMonAtk = document.getElementById(`arena-monster-atk`);
+
+  if (monsterSprite && monsterSprite.dataset.stageId !== String(stage.id)) {
+    monsterSprite.innerHTML = stage.svg;
+    monsterSprite.dataset.stageId = String(stage.id);
+  }
+  if (monsterName) monsterName.textContent = stage.name;
+  if (monsterTag) monsterTag.textContent = stage.title;
+  if (arenaMonBar) arenaMonBar.style.width = `${monPct}%`;
+  if (arenaMonHp) arenaMonHp.textContent = `${gameState.monsterHp} / ${stage.maxHp} HP`;
+  if (arenaMonAtk) arenaMonAtk.textContent = `💥 攻擊力 ${stage.atk}`;
+
+  const qObj = getQuestionById(gameState.currentQId);
+  const counterEl = document.getElementById(`quiz-counter`);
+  const streakEl = document.getElementById(`quiz-streak`);
+  const qTextEl = document.getElementById(`question-text`);
+  const gridEl = document.getElementById(`options-grid`);
+
+  if (counterEl) counterEl.textContent = `第 ${gameState.turnCount} 回合 ・ 題庫 #${qObj.id}`;
+  if (streakEl) streakEl.textContent = `🔥 連續答對：${gameState.streak} 題`;
+  if (qTextEl) qTextEl.textContent = qObj.q;
+
+  const letters = [`A`, `B`, `C`, `D`];
+  if (gridEl) {
+    gridEl.innerHTML = ``;
+    for (let i = 0; i < gameState.currentOptions.length; i++) {
+      const opt = gameState.currentOptions[i];
+      const btn = document.createElement(`button`);
+      btn.type = `button`;
+      btn.className = `option-btn`;
+      btn.disabled = gameState.answeredCurrent;
+      btn.setAttribute(`onclick`, `selectOption(${i})`);
+
+      if (gameState.answeredCurrent && gameState.lastResult) {
+        if (opt.isCorrect) {
+          btn.classList.add(`is-correct`);
+        } else if (i === gameState.lastResult.selectedIdx) {
+          btn.classList.add(`is-wrong`);
+        }
+      }
+
+      const letterSpan = document.createElement(`span`);
+      letterSpan.className = `option-letter`;
+      letterSpan.textContent = letters[i];
+
+      const textSpan = document.createElement(`span`);
+      textSpan.textContent = opt.text;
+
+      btn.appendChild(letterSpan);
+      btn.appendChild(textSpan);
+      gridEl.appendChild(btn);
+    }
+  }
+
+  const fbBox = document.getElementById(`feedback-box`);
+  const fbTitle = document.getElementById(`feedback-title`);
+  const fbDetail = document.getElementById(`feedback-detail`);
+  const nextBtn = document.getElementById(`btn-next-turn`);
+
+  if (fbBox && fbTitle && fbDetail && nextBtn) {
+    if (!gameState.answeredCurrent || !gameState.lastResult) {
+      fbBox.className = `feedback-box is-hidden`;
+    } else {
+      const r = gameState.lastResult;
+      if (r.isCorrect) {
+        fbBox.className = `feedback-box is-win`;
+        fbTitle.textContent = `✨ 答對了！施展星光魔彈！`;
+        if (gameState.monsterHp === 0) {
+          fbDetail.textContent = `造成 ${r.dmg} 點傷害，打倒了「${stage.name}」！獲得 ${r.coinGain} 枚戰鬥金幣 ＋ ${r.clearExtra} 枚過關寶箱金幣！`;
+          nextBtn.textContent = gameState.stageIdx >= STAGES.length - 1 ? `🏆 前往榮耀結算 ➔` : `🪵 進入木屋補給商店 ➔`;
+        } else {
+          fbDetail.textContent = `對「${stage.name}」造成 ${r.dmg} 點傷害，獲得 ${r.coinGain} 枚金幣！`;
+          nextBtn.textContent = `下一題 ➔`;
+        }
+      } else if (r.revived) {
+        fbBox.className = `feedback-box is-revive`;
+        fbTitle.textContent = `🧿 奇蹟復活符發動！`;
+        fbDetail.textContent = `雖然答錯受到 ${r.dmg} 點傷害，但背包的復活符自動守護了你（恢復至 50 HP）！正確答案是：【${r.correctAnswer}】。`;
+        nextBtn.textContent = `振作精神繼續戰鬥 ➔`;
+      } else {
+        fbBox.className = `feedback-box is-lose`;
+        fbTitle.textContent = `💥 哎呀！被「${stage.name}」攻擊了！`;
+        fbDetail.textContent = `扣除 ${r.dmg} 點 HP。這題的正確答案是：【${r.correctAnswer}】。`;
+        nextBtn.textContent = gameState.hp <= 0 ? `查看冒險結算 ➔` : `下一題 ➔`;
+      }
+    }
+  }
+}
+
+function renderShop() {
+  const wallet = document.getElementById(`shop-wallet`);
+  const victoryMsg = document.getElementById(`shop-victory-msg`);
+  const preview = document.getElementById(`shop-next-preview`);
+  const buyPotion = document.getElementById(`buy-potion`);
+  const buyCrystal = document.getElementById(`buy-crystal`);
+  const buyRevive = document.getElementById(`buy-revive`);
+
+  const clearedStage = STAGES[gameState.stageIdx];
+  const nextStage = STAGES[gameState.stageIdx + 1];
+
+  if (wallet) wallet.textContent = `🪙 持有金幣：${gameState.coins} 枚`;
+  if (victoryMsg) {
+    victoryMsg.textContent = `成功擊敗「${clearedStage.name}」！獲得過關寶箱 +${clearedStage.clearBonus} 金幣！`;
+  }
+  if (preview && nextStage) {
+    preview.textContent = `${nextStage.title}：${nextStage.name}（${nextStage.maxHp} HP ｜ 攻擊力 ${nextStage.atk}）`;
+  }
+
+  if (buyPotion) {
+    buyPotion.disabled = gameState.coins < SHOP_PRICES.potion || gameState.hp >= HERO_MAX_HP;
+    if (gameState.hp >= HERO_MAX_HP) buyPotion.textContent = `體力已滿`;
+    else if (gameState.coins < SHOP_PRICES.potion) buyPotion.textContent = `金幣不足`;
+    else buyPotion.textContent = `購買藥水`;
+  }
+  if (buyCrystal) {
+    buyCrystal.disabled = gameState.coins < SHOP_PRICES.crystal;
+    buyCrystal.textContent = gameState.coins < SHOP_PRICES.crystal ? `金幣不足` : `購買水晶`;
+  }
+  if (buyRevive) {
+    buyRevive.disabled = gameState.coins < SHOP_PRICES.revive;
+    buyRevive.textContent = gameState.coins < SHOP_PRICES.revive ? `金幣不足` : `購買復活符`;
+  }
+}
+
+function renderResult() {
+  const isWin = gameState.phase === `victory`;
+  const artEl = document.getElementById(`result-art`);
+  const rankEl = document.getElementById(`result-rank`);
+  const headEl = document.getElementById(`result-heading`);
+  const sumEl = document.getElementById(`result-summary`);
+
+  const accuracy = gameState.totalAnswered > 0
+    ? Math.round((gameState.totalCorrect / gameState.totalAnswered) * 100)
+    : 0;
+
+  if (artEl) {
+    artEl.innerHTML = isWin
+      ? `<svg viewBox="0 0 180 180">
+          <circle cx="90" cy="90" r="64" fill="#fef0c7" stroke="#f6b93b" stroke-width="4" stroke-dasharray="8 5"/>
+          <path d="M48 112 L58 56 L82 80 L90 42 L98 80 L122 56 L132 112 Z" fill="#f6b93b" stroke="#2d1f16" stroke-width="3.5" stroke-linejoin="round"/>
+          <rect x="46" y="112" width="88" height="18" rx="6" fill="#c04324" stroke="#2d1f16" stroke-width="3"/>
+          <circle cx="90" cy="92" r="9" fill="#12746d" stroke="#2d1f16" stroke-width="2.5"/>
+          <circle cx="68" cy="96" r="6" fill="#fffdf8" stroke="#2d1f16" stroke-width="2"/>
+          <circle cx="112" cy="96" r="6" fill="#fffdf8" stroke="#2d1f16" stroke-width="2"/>
+        </svg>`
+      : `<svg viewBox="0 0 180 180">
+          <circle cx="90" cy="90" r="62" fill="#fde2e2" stroke="#b82828" stroke-width="3.5" stroke-dasharray="7 5"/>
+          <path d="M52 108 Q90 88 128 108 L122 130 Q90 116 58 130 Z" fill="#6c4399" stroke="#2d1f16" stroke-width="3"/>
+          <circle cx="90" cy="76" r="24" fill="#ffe2c6" stroke="#2d1f16" stroke-width="3"/>
+          <path d="M76 74 L84 74 M96 74 L104 74" stroke="#2d1f16" stroke-width="3" stroke-linecap="round"/>
+          <path d="M82 88 Q90 82 98 88" fill="none" stroke="#2d1f16" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>`;
+  }
+
+  let rankText = `B 見習小魔法師`;
+  if (isWin) {
+    if (accuracy >= 90 && gameState.hp >= 70) rankText = `SSS 奇幻旋律傳說大魔導士`;
+    else if (accuracy >= 80) rankText = `S 阿拉伯星光守護者`;
+    else rankText = `A 勇敢沙漠冒險家`;
+  } else {
+    rankText = `試煉中止 ・ 止步於${STAGES[gameState.stageIdx].title}`;
+  }
+
+  if (rankEl) rankEl.textContent = rankText;
+  if (headEl) {
+    headEl.innerHTML = isWin ? `恭喜打倒<em>暗影魔王</em>！` : `冒險暫時<em>中止</em>了`;
+  }
+  if (sumEl) {
+    sumEl.textContent = isWin
+      ? `你靠著智慧與勇氣完成五大試煉，把《奇幻旋律》學得滾瓜爛熟啦！`
+      : `沒關係！看看下面的錯題小筆記，整理裝備再重新挑戰一次吧！`;
+  }
+
+  const stTotal = document.getElementById(`stat-total`);
+  const stCorrect = document.getElementById(`stat-correct`);
+  const stAcc = document.getElementById(`stat-accuracy`);
+  const stCoins = document.getElementById(`stat-coins`);
+
+  if (stTotal) stTotal.textContent = `${gameState.totalAnswered} 題`;
+  if (stCorrect) stCorrect.textContent = `${gameState.totalCorrect} 題`;
+  if (stAcc) stAcc.textContent = `${accuracy}%`;
+  if (stCoins) stCoins.textContent = `${gameState.totalCoinsEarned} 枚`;
+
+  const wrongList = document.getElementById(`wrong-list`);
+  if (wrongList) {
+    wrongList.innerHTML = ``;
+    if (gameState.wrongLog.length === 0) {
+      const li = document.createElement(`li`);
+      li.className = `wrong-item`;
+      li.textContent = `🌟 太厲害了！本輪試煉零失誤，完全沒有錯題！`;
+      wrongList.appendChild(li);
+    } else {
+      for (let i = 0; i < gameState.wrongLog.length; i++) {
+        const w = gameState.wrongLog[i];
+        const li = document.createElement(`li`);
+        li.className = `wrong-item`;
+        const qDiv = document.createElement(`div`);
+        qDiv.className = `wrong-q`;
+        qDiv.textContent = `#${w.id} ${w.q}`;
+        const aDiv = document.createElement(`div`);
+        aDiv.className = `wrong-a`;
+        aDiv.textContent = `正確答案：${w.a}`;
+        li.appendChild(qDiv);
+        li.appendChild(aDiv);
+        wrongList.appendChild(li);
+      }
+    }
+  }
+}
+
+function renderAtlas() {
+  const dotsEl = document.getElementById(`atlas-dots`);
+  const countEl = document.getElementById(`atlas-count`);
+  if (!dotsEl || !countEl) return;
+
+  let okCount = 0;
+  dotsEl.innerHTML = ``;
+  for (let i = 0; i < QUESTION_BANK.length; i++) {
+    const q = QUESTION_BANK[i];
+    const st = gameState.atlasStatus[q.id];
+    const dot = document.createElement(`span`);
+    dot.className = `q-dot`;
+    dot.textContent = String(q.id);
+    dot.title = q.q;
+    if (st === `ok`) {
+      dot.classList.add(`is-ok`);
+      okCount += 1;
+    } else if (st === `miss`) {
+      dot.classList.add(`is-miss`);
+    }
+    dotsEl.appendChild(dot);
+  }
+  countEl.textContent = `已答對 ${okCount} / ${QUESTION_BANK.length} 題`;
+}
+
+// Keyboard shortcuts (1-4 to pick option, Enter/Space for next turn)
+document.addEventListener(`keydown`, function(e) {
+  if (gameState.phase !== `battle`) return;
+  if (!gameState.answeredCurrent) {
+    if (e.key === `1`) selectOption(0);
+    else if (e.key === `2`) selectOption(1);
+    else if (e.key === `3`) selectOption(2);
+    else if (e.key === `4`) selectOption(3);
+  } else if (e.key === `Enter` || e.key === ` `) {
+    e.preventDefault();
+    nextTurn();
+  }
+});
+
+// Boot on load
+initGame();
+</script>
+</body>
+</html>
